@@ -106,9 +106,6 @@ if selected_vertical != "All":
 if voucher_types:
     filtered_df = filtered_df[filtered_df["Voucher Type"].isin(voucher_types)]
 
-st.sidebar.markdown("---")
-gemini_key = st.sidebar.text_input("Optional: Gemini API Key (Live AI Summary)", type="password")
-
 # ---------------------------------------------------------
 # 3. HEADER & KPI CARDS
 # ---------------------------------------------------------
@@ -231,7 +228,7 @@ with tab4:
             <div class="insight-card">
                 <strong>⏱️ Automated Collections Trigger (Aging ≥ 10 Days)</strong><br/>
                 <b>{len(overdue_df)} line items</b> worth <b>{format_inr(overdue_df['REVENUE'].sum())}</b> are ≥10 days old and unmatched.
-                Ideal trigger for an n8n / Python email reminder workflow.
+                Ideal trigger for a Python automated email reminder pipeline.
             </div>
             """,
             unsafe_allow_html=True,
@@ -246,7 +243,7 @@ with tab4:
     st.markdown("---")
     st.subheader("🧠 AI Executive Briefing")
     if st.button("Generate Management Summary"):
-        status, msg = generate_executive_briefing(filtered_df, audit_stats, overdue_df, gemini_key)
+        status, msg = generate_executive_briefing(filtered_df, audit_stats, overdue_df)
         getattr(st, status)(msg)
 
     with st.expander("📄 Inspect Full Reconciled Dataset"):
